@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cougar Cars</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    background:#1f2937;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:1400px;
+    margin:30px auto;
+}
+
+.inventory-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+    gap:20px;
+}
+
+.car-card{
+    background:white;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+    transition:.2s;
+}
+
+.car-card:hover{
+    transform:translateY(-4px);
+}
+
+.car-title{
+    font-size:22px;
+    color:#1f2937;
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:24px;
+    font-weight:bold;
+    color:#008000;
+    margin-bottom:15px;
+}
+
+.info{
+    margin-bottom:8px;
+}
+
+.label{
+    font-weight:bold;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Cougar Cars</h1>
+    <p>Quality Pre-Owned Vehicles</p>
+</header>
+
+<div class="container">
+    <div id="inventory" class="inventory-grid"></div>
+</div>
+
+<footer>
+    Demo Car Dealership Inventory
+</footer>
+
+<script>
+
+const inventory = [
+/* Fixed */
+{
+    make:"Nissan",
+    model:"Altima",
+    year:2013,
+    price:3500,
+    mileage:186000,
+    vin:"1N4AL3APXDN528281"
+},
+/* Fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2013,
+    price:8990,
+    mileage:164591,
+    vin:"1HGCR2F79DA162925"
+},
+
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2015,
+    price:9995,
+    mileage:89954,
+    vin:"3VWL17AJ0FM317144"
+},
+/* fixed */
+{
+    make:"Nissan",
+    model:"Altima",
+    year:2017,
+    price:6889,
+    mileage:111445,
+    vin:"1N4AL3AP5HC235437"
+},
+/* Fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2018,
+    price:15995,
+    mileage:15995,
+    vin:"1HGCV1F33JA187978"
+},
+
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2014,
+    price:8490,
+    mileage:126493,
+    vin:"3VWPL7AJ3EM613981"
+},
+/* Fixed */ 
+{
+    make:"Nissan",
+    model:"Altima",
+    year:2023,
+    price:21900,
+    mileage:22568,
+    vin:"1N4BL4CW8PN307152"
+},
+/* Fixed */
+{
+    make:"Jeep",
+    model:"Wrangler",
+    year:2020,
+    price:22495,
+    mileage:86579,
+    vin:"1C4HJXFN8LW172774"
+},
+/* Fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2018,
+    price:12990,
+    mileage:102000,
+    vin:"1HGCV1F11JA243740"
+},
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2018,
+    price:9698,
+    mileage:121869,
+    vin:"3VWDB7AJ0JM258123"
+},
+
+/* fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2019,
+    price:43000,
+    mileage:78382,
+    vin:"1FTFW1RG0KFB68557"
+},
+/* Fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2015,
+    price:8999,
+    mileage:98000,
+    vin:"1HGCT1B38FA002925"
+},
+/* Fixed */
+{
+    make:"Jeep",
+    model:"Wrangler",
+    year:2023,
+    price:25359,
+    mileage:37011,
+    vin:"1C4JJXP62PW572182"
+},
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2016,
+    price:6848,
+    mileage:120356,
+    vin:"3VWD67AJXGM357240"
+},
+/* fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2020,
+    price:34177,
+    mileage:91880,
+    vin:"1FTEX1RG2LFC82828"
+},
+/* Fixed */
+{
+    make:"Jeep",
+    model:"Wrangler",
+    year:2019,
+    price:23687,
+    mileage:57086,
+    vin:"1C4HJXEN0KW620585"
+},
+/* fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2017,
+    price:16389,
+    mileage:63330,
+    vin:"1HGCR2F72HA153652"
+},
+
+/* fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2019,
+    price:31859,
+    mileage:139401,
+    vin:"1FTFW1RG3KFB17179"
+},
+/* Fixed */
+{
+    make:"Jeep",
+    model:"Wrangler",
+    year:2012,
+    price:10998,
+    mileage:156116,
+    vin:"1C4BJWEG8CL279277"
+},
+/* fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2018,
+    price:25442,
+    mileage:180010,
+    vin:"1FTFW1RG3JFB58846"
+},
+/* Fixed */
+{
+    make:"Nissan",
+    model:"Altima",
+    year:2018,
+    price:6995,
+    mileage:161533,
+    vin:"1N4AL3AP1JC250023"
+},
+/* Fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2018,
+    price:28916,
+    mileage:153051,
+    vin:"1FTFW1RG9JFC37826"
+},
+/* Fixed */
+{
+    make:"Jeep",
+    model:"Wrangler",
+    year:2023,
+    price:27532,
+    mileage:34537,
+    vin:"1C4HJXDN0PW520382"
+},
+
+/* Fixed */
+{
+    make:"Nissan",
+    model:"Altima",
+    year:2011,
+    price:4200,
+    mileage:139452,
+    vin:"1N4AL2AP4BN444478"
+},
+/* Fixed */
+{
+    make:"Honda",
+    model:"Accord",
+    year:2010,
+    price:2000,
+    mileage:192000,
+    vin:"1HGCP2F32AA057805"
+},
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2025,
+    price:19656,
+    mileage:38413,
+    vin:"3VW7X7BU9SM066014"
+},
+/* Fixed */
+{
+    make:"Ford",
+    model:"F-150",
+    year:2019,
+    price:40494,
+    mileage:114140,
+    vin:"1FTFW1RG4KFA46915"
+},
+/* Fixed */
+{
+    make:"Volkswagen",
+    model:"Jetta",
+    year:2016,
+    price:6990,
+    mileage:118924,
+    vin:"3VW267AJ7GM321271"
+}
+
+];
+
+const inventoryContainer = document.getElementById("inventory");
+
+inventory.forEach(car => {
+
+    const card = document.createElement("div");
+    card.classList.add("car-card");
+
+    card.innerHTML = `
+        <div class="car-title">
+            ${car.year} ${car.make} ${car.model}
+        </div>
+
+        <div class="price">
+            $${car.price.toLocaleString()}
+        </div>
+
+        <div class="info">
+            <span class="label">Make:</span> ${car.make}
+        </div>
+
+        <div class="info">
+            <span class="label">Model:</span> ${car.model}
+        </div>
+
+        <div class="info">
+            <span class="label">Year:</span> ${car.year}
+        </div>
+
+        <div class="info">
+            <span class="label">Mileage:</span> ${car.mileage.toLocaleString()} miles
+        </div>
+
+        <div class="info">
+            <span class="label">VIN:</span> ${car.vin}
+        </div>
+    `;
+
+    inventoryContainer.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
