@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIN Retail Value Lookup</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+label{
+    display:block;
+    margin-top:20px;
+    font-weight:bold;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    background:#1f2937;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#374151;
+}
+
+#result{
+    margin-top:30px;
+    padding:20px;
+    background:#eef7ee;
+    display:none;
+    border-radius:5px;
+}
+
+.not-found{
+    background:#ffe9e9 !important;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>VIN Retail Value Lookup</h1>
+
+<label>VIN Number</label>
+<input
+    type="text"
+    id="vin"
+    placeholder="Enter VIN"
+/>
+
+<label>ZIP Code</label>
+<input
+    type="text"
+    id="zipcode"
+    placeholder="Enter ZIP Code"
+/>
+
+<button onclick="lookupValue()">
+    Get Retail Value
+</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const vehicles = {
+
+"1N4AL3APXDN528281":{
+    year:2013,
+    make:"Nissan",
+    model:"Altima",
+    value:3960
+},
+
+"1HGCR2F79DA162925":{
+    year:2013,
+    make:"Honda",
+    model:"Accord",
+    value:8920
+},
+
+"3VWL17AJ0FM317144":{
+    year:2015,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:10160
+},
+
+"2HGFE2F59NH200002":{
+    year:2021,
+    make:"Honda",
+    model:"Civic",
+    mileage:43980,
+    value:22890
+},
+
+"1FTFW1E50MFA300001":{
+    year:2021,
+    make:"Ford",
+    model:"F-150",
+    mileage:42500,
+    value:35995
+},
+
+"1FTFW1E50MFA300002":{
+    year:2020,
+    make:"Ford",
+    model:"F-150",
+    mileage:56900,
+    value:33495
+},
+
+"1G1ZD5ST6NF400001":{
+    year:2022,
+    make:"Chevrolet",
+    model:"Malibu",
+    mileage:28220,
+    value:23495
+},
+
+"1G1ZD5ST6NF400002":{
+    year:2021,
+    make:"Chevrolet",
+    model:"Malibu",
+    mileage:43000,
+    value:21495
+},
+
+"5YJ3E1EA4MF500001":{
+    year:2021,
+    make:"Tesla",
+    model:"Model 3",
+    mileage:39150,
+    value:31995
+},
+
+"5YJ3E1EA4MF500002":{
+    year:2022,
+    make:"Tesla",
+    model:"Model 3",
+    mileage:22300,
+    value:34995
+},
+
+"1N4AL3AP5HC235437":{
+    year:2017,
+    make:"Nissan",
+    model:"Altima",
+    value:6460
+},
+
+"1HGCV1F33JA187978":{
+    year:2018,
+    make:"Honda",
+    model:"Accord",
+    value:16820
+},
+
+"3VWPL7AJ3EM613981":{
+    year:2014,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:8930
+},
+
+"1N4BL4CW8PN307152":{
+    year:2023,
+    make:"Nissan",
+    model:"Altima",
+    value:21620
+},
+
+"1C4HJXFN8LW172774":{
+    year:2020,
+    make:"Jeep",
+    model:"Wrangler",
+    value:23720
+},
+
+"1HGCV1F11JA243740":{
+    year:2018,
+    make:"Honda",
+    model:"Accord",
+    value:11640
+},
+
+"3VWDB7AJ0JM258123":{
+    year:2018,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:9700
+},
+
+"1FTFW1RG0KFB68557":{
+    year:2019,
+    make:"Ford",
+    model:"F-150",
+    value:41650
+},
+
+"1HGCT1B38FA002925":{
+    year:2015,
+    make:"Honda",
+    model:"Accord",
+    value:9820
+},
+
+"1C4JJXP62PW572182":{
+    year:2023,
+    make:"Jeep",
+    model:"Wrangler",
+    value:26860
+},
+
+"3VWD67AJXGM357240":{
+    year:2016,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:6290
+},
+
+"1FTEX1RG2LFC82828":{
+    year:2020,
+    make:"Ford",
+    model:"F-150",
+    value: 36480
+},
+
+"1C4HJXEN0KW620585":{
+    year:2019,
+    make:"Jeep",
+    model:"Wrangler",
+    value:22350
+},
+
+"1HGCR2F72HA153652":{
+    year:2017,
+    make:"Honda",
+    model:"Accord",
+    value:16770
+},
+
+"1FTFW1RG3KFB17179":{
+    year:2019,
+    make:"Ford",
+    model:"F-150",
+    value:32260
+},
+
+"1C4BJWEG8CL279277":{
+    year:2012,
+    make:"Jeep",
+    model:"Wrangler",
+    value:9750
+},
+
+"1FTFW1RG3JFB58846":{
+    year:2018,
+    make:"Ford",
+    model:"F-150",
+    value:25490
+},
+
+"1N4AL3AP1JC250023":{
+    year:2018,
+    make:"Nissan",
+    model:"Altima",
+    value:3800
+},
+
+"1FTFW1RG9JFC37826":{
+    year:2018,
+    make:"Ford",
+    model:"F-150",
+    value:29330
+},
+
+"1C4HJXDN0PW520382":{
+    year:2023,
+    make:"Jeep",
+    model:"Wrangler",
+    value:29080
+},
+
+"1N4AL2AP4BN444478":{
+    year:2011,
+    make:"Nissan",
+    model:"Altima",
+    value:4400
+},
+
+"1HGCP2F32AA057805":{
+    year:2010,
+    make:"Honda",
+    model:"Accord",
+    value:3610
+},
+
+"3VW7X7BU9SM066014":{
+    year:2025,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:20370
+},
+
+"1FTFW1RG4KFA46915":{
+    year:2019,
+    make:"Ford",
+    model:"F-150",
+    value:36610
+},
+
+"3VW267AJ7GM321271":{
+    year:2016,
+    make:"Volkswagen",
+    model:"Jetta",
+    value:5840
+}
+};
+
+function lookupValue(){
+
+    const vin =
+        document.getElementById("vin")
+        .value
+        .trim()
+        .toUpperCase();
+
+    const zipcode =
+        document.getElementById("zipcode")
+        .value
+        .trim();
+
+    const result =
+        document.getElementById("result");
+
+    if(vehicles[vin]){
+
+        const car = vehicles[vin];
+
+        result.className = "";
+
+        result.innerHTML = `
+            <h2>Vehicle Found</h2>
+
+            <p><strong>VIN:</strong> ${vin}</p>
+
+            <p><strong>ZIP Code:</strong> ${zipcode}</p>
+
+            <p><strong>Year:</strong> ${car.year}</p>
+
+            <p><strong>Make:</strong> ${car.make}</p>
+
+            <p><strong>Model:</strong> ${car.model}</p>
+
+            <p><strong>Mileage:</strong>
+                ${car.mileage.toLocaleString()}
+            </p>
+
+            <p><strong>Expected Retail Value:</strong>
+                $${car.value.toLocaleString()}
+            </p>
+        `;
+
+    } else {
+
+        result.className = "not-found";
+
+        result.innerHTML = `
+            <h2>Vehicle Not Found</h2>
+
+            <p>
+            No retail value data exists
+            for VIN ${vin}
+            </p>
+        `;
+    }
+
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
